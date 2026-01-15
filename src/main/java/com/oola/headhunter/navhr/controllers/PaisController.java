@@ -2,6 +2,7 @@ package com.oola.headhunter.navhr.controllers;
 
 import com.oola.headhunter.navhr.entities.Region;
 import com.oola.headhunter.navhr.services.ServicioBuscadoresImpl;
+import com.oola.headhunter.navhr.services.exceptions.ServicioExcepcion;
 import com.oola.headhunter.navhr.services.interfaces.ServicioComun;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +23,7 @@ public class PaisController {
     ServicioComun servicioComun;
 
     @GetMapping
-    public String irFormularioCreacion(Model model){
+    public String irFormularioCreacion(Model model) throws ServicioExcepcion {
         log.info("[irFormularioCreacion]");
         List<Region> regiones = servicioComun.findAllRegions();
         model.addAttribute("regiones", regiones);
