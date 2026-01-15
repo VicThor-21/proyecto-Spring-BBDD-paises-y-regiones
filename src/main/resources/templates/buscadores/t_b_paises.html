@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscador Paises</title>
+</head>
+<body>
+    <div>
+        Buscador de paises
+    </div>
+    <div>
+        <a href="/admin/pais">Crear País</a>
+    </div>
+    <div>
+        <form name="buscador" action="/buscador/paises">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre">
+            <button>Enviar</button>
+        </form>
+
+
+    </div>
+
+    <ul>
+        <li th:each="pais:${listado}" th:text="${pais.nombre}"></li>
+
+    </ul>
+</body>
+</html>
