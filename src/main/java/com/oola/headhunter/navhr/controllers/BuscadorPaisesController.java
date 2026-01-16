@@ -28,6 +28,8 @@ public class BuscadorPaisesController {
         List<Pais> paises=servicio.buscarPaises(nombre);
 
         model.addAttribute("listado",paises);
+        model.addAttribute("msg","MSG_05_001");
+
         return "buscadores/t_b_paises";
     }
 

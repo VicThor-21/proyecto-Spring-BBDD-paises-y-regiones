@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Buscador Paises</title>
+    <title th:text="#{title}">xxx</title>
 </head>
 <body>
     <div>
@@ -21,10 +21,14 @@
 
 
     </div>
-
+    <div>
     <ul>
         <li th:each="pais:${listado}" th:text="${pais.nombre}"></li>
-
     </ul>
+    </div>
+
+    <div th:if="${msg}">
+        <p th:text="#{${msg}}"></p>
+    </div>
 </body>
 </html>
